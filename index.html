@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نانو بنانو - موقع آمن</title>
+</head>
+<body>
+    <h1>موقع تعديل الصور الآمن</h1>
+    
+    <script>
+        // هذا الكود لا يحتوي على مفاتيح API
+        async function processImage(imageData) {
+            // أرسل الطلب إلى Serverless Function
+            const response = await fetch('/.netlify/functions/process-image', {
+                method: 'POST',
+                body: JSON.stringify({ image: imageData })
+            });
+            
+            return await response.json();
+        }
+    </script>
+</body>
+</html>
